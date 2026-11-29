@@ -112,10 +112,7 @@ a.ext{color:#2A1757;font-weight:700}
 <input class="fi" id="rp-name" placeholder="例）紫紺ファン">
 <label class="fl">行ったイベント</label>
 <select class="fi" id="rp-ev">
-<option>11/28 サッカー部 インカレ予選（対 高松大学）</option>
-<option>11/28 落語研究会 悪のたまり場 Vol.8</option>
-<option>11/28 落語研究会 第二回青明寄席</option>
-<option>12/2 サッカー部 インカレ決勝ラウンド（対 国士舘大学）</option>
+<option>（予定を読み込むと、ここに表示されます）</option>
 </select>
 <label class="fl">感想（ひとこと）</label>
 <textarea class="fi" id="rp-text" rows="3" placeholder="会場の様子や、学生への応援メッセージをどうぞ"></textarea>
@@ -146,12 +143,7 @@ a.ext{color:#2A1757;font-weight:700}
 </div></div>
 <script>
 let EV=[];
-const EV_SAMPLE=[
-{id:3,genre:'sports',d:'11/28',day:'28',w:'土',time:'13:00',team:'サッカー部',title:'全日本大学サッカー選手権大会 予選ラウンド',opp:'対 高松大学',venue:'四国化成MEGLIOスタジアム（香川県）',area:'chushikoku',io:'out',seat:'cheer',src:'出典：主催（JUFA）公式日程表',hl:'全国大会（インカレ）出場を決めた明治の初戦は四国での試合です。四国・中国地方にお住まいの方には、近くで応援できる貴重な機会です。',manners:['立見・応援のルールは会場案内に従って','両チームの選手へ拍手を','遠征の際は公共交通機関の利用を'],gcal:'20261128T130000/20261128T150000',q:'四国化成MEGLIOスタジアム'},
-{id:4,genre:'bunka',d:'11/28',day:'28',w:'土',time:'14:00',team:'落語研究会',title:'悪のたまり場 Vol.8',opp:'落語研究会の定期公演',venue:'明治大学 駿河台キャンパス 12号館',area:'kanto',io:'in',seat:'sit',src:'出典：主催の案内チラシ',hl:'キャンパスで開かれる定期公演。母校のキャンパスを訪ねる楽しみも一緒についてきます。',manners:['開演中は静かに鑑賞を','学内では学生・教職員への配慮を','写真撮影は案内に従って'],gcal:'20261128T140000/20261128T160000',q:'明治大学駿河台キャンパス'},
-{id:5,genre:'bunka',d:'11/28',day:'28',w:'土',time:'17:30',team:'落語研究会',title:'第二回青明寄席',opp:'青山学院大学での合同寄席',venue:'青山学院大学',area:'kanto',io:'in',seat:'sit',src:'出典：主催の案内チラシ',hl:'他大学との合同寄席。大学落語の交流の場で、他大学の噺も楽しめます。夕方からの公演です。',manners:['開演中は静かに鑑賞を','他大学の出演者にも温かい拍手を','写真撮影は案内に従って'],gcal:'20261128T173000/20261128T193000',q:'青山学院大学'},
-{id:6,genre:'sports',d:'12/2',day:'2',w:'水',time:'14:00',team:'サッカー部',title:'全日本大学サッカー選手権大会 決勝ラウンド Aグループ第1節',opp:'対 国士舘大学（11/28の予選に勝った場合の試合です）',venue:'味の素フィールド西が丘',area:'kanto',io:'out',seat:'cheer',src:'出典：主催（JUFA）公式日程表',hl:'予選を勝ち上がれば進む決勝ラウンドの初戦。平日午後の試合で、比較的ゆったり観戦できます。',manners:['応援のルールは会場案内に従って','両チームの選手へ拍手を','座席周辺のゴミは持ち帰りを'],gcal:'20261202T140000/20261202T160000',q:'味の素フィールド西が丘'}
-];
+
 
 const FEED_URL='https://script.google.com/macros/s/AKfycbzg3rec1Wl70joEKs5RyuRd4TwpT6EuWBS04vEomlmmtbMDTyDcvqAwdoqlYecTY4Pl/exec';
 const WD=['日','月','火','水','木','金','土'];
@@ -227,8 +219,8 @@ async function loadFeed(){
    return;
   }
  }catch(e){ console.log('feed error',e); }
- EV=EV_SAMPLE;
- document.getElementById('ev-range').textContent='見本データを表示中（最新情報を取得できませんでした）';
+ EV=[];
+ document.getElementById('ev-range').textContent='最新情報を取得できませんでした';
  renderEv('all');
 }
 function show(id){
@@ -269,7 +261,6 @@ document.getElementById('detail-body').innerHTML=
 <p class="join-note">${e.src}</p>${e.url?`<p style="margin-top:6px"><a class="ext" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a></p>`:``}`;
 show('detail');
 }
-EV=EV_SAMPLE;
 renderEv('all');
 loadFeed();
 </script>
