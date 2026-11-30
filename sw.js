@@ -192,7 +192,7 @@ function mapFeed(r,i){
   team:r.team,title:r.title,opp:(r.endDate&&r.endDate!==r.startDate)?`〜${r.endDate.slice(5).replace('-','/')} まで`:'',
   venue:r.venue||'会場未定',area:area,io:'',seat:'',
   src:ex.url?'出典：主催の公式情報（見どころ画面にリンクがあります）':'出典：応援カレンダー（明治大学元父母の会）',
-  url:ex.url,meisupo:r.meisupo||'',hl:ex.hl||'見どころは、主催の公式情報をご確認ください。',
+  url:ex.url,meisupo:r.meisupo||'',hl:ex.hl||'',
   manners:ex.note?[ex.note]:['相手チームの好プレーにも拍手を','会場の案内とルールに従って','周りの方への配慮を忘れずに'],
   gcal:gcal,q:(r.venue||'')+' '+(r.address||'')};
 }
@@ -250,10 +250,18 @@ document.getElementById('evlist').innerHTML=EV.filter(e=>f==='all'||e.genre===f)
 function filterEv(f,el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderEv(f);}
 function detail(id){
 const e=EV.find(x=>x.id===id);
+let hlHtml=e.hl;
+if(!hlHtml){
+ let mid='主催者の公式情報';
+ if(e.meisupo&&e.url) mid=`<a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">明大スポーツ新聞部記事</a>や<a class="ext" href="${e.url}" target="_blank" rel="noopener">主催者の公式情報</a>`;
+ else if(e.meisupo) mid=`<a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">明大スポーツ新聞部記事</a>`;
+ else if(e.url) mid=`<a class="ext" href="${e.url}" target="_blank" rel="noopener">主催者の公式情報</a>`;
+ hlHtml=`見どころは、${mid}をご確認ください。`;
+}
 document.getElementById('detail-body').innerHTML=
 `<h3>${e.team} ― ${e.title}</h3>
 <p style="margin-top:8px">${e.d}（${e.w}）${e.time} 開始<br>${e.opp}<br>会場：${e.venue}</p>
-<h4>見どころ</h4><p>${e.hl}</p>
+<h4>見どころ</h4><p>${hlHtml}</p>
 <h4>応援の作法（品位ある応援）</h4><ul>${e.manners.map(m=>'<li>'+m+'</li>').join('')}</ul>
 <h4>初めての方へ</h4><p>チケットや当日の案内は、主催・大学の公式情報をご確認ください。詳細が未定のものは、未定のまま表示しています。</p>
 <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}">地図で見る</a>
