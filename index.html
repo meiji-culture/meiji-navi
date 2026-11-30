@@ -192,7 +192,7 @@ function mapFeed(r,i){
   team:r.team,title:r.title,opp:(r.endDate&&r.endDate!==r.startDate)?`〜${r.endDate.slice(5).replace('-','/')} まで`:'',
   venue:r.venue||'会場未定',area:area,io:'',seat:'',
   src:ex.url?'出典：主催の公式情報（見どころ画面にリンクがあります）':'出典：応援カレンダー（明治大学元父母の会）',
-  url:ex.url,hl:ex.hl||'見どころは、主催の公式情報をご確認ください。',
+  url:ex.url,meisupo:r.meisupo||'',hl:ex.hl||'見どころは、主催の公式情報をご確認ください。',
   manners:ex.note?[ex.note]:['相手チームの好プレーにも拍手を','会場の案内とルールに従って','周りの方への配慮を忘れずに'],
   gcal:gcal,q:(r.venue||'')+' '+(r.address||'')};
 }
@@ -258,7 +258,7 @@ document.getElementById('detail-body').innerHTML=
 <h4>初めての方へ</h4><p>チケットや当日の案内は、主催・大学の公式情報をご確認ください。詳細が未定のものは、未定のまま表示しています。</p>
 <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}">地図で見る</a>
 <a class="btn primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(''+e.team+' '+e.title)}&dates=${e.gcal}&location=${encodeURIComponent(e.venue)}">カレンダーへ追加</a></div>
-<p class="join-note">${e.src}</p>${e.url?`<p style="margin-top:6px"><a class="ext" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a></p>`:``}`;
+<p class="join-note">${e.src}</p>${e.url?`<p style="margin-top:6px"><a class="ext" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a></p>`:``}${e.meisupo?`<p style="margin-top:6px"><a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">📰 明大スポーツ新聞部の記事を読む</a></p><p class="join-note">学生記者が足で集めた、選手の生の声や試合の詳報が読めます。</p>`:``}`;
 show('detail');
 }
 renderEv('all');
