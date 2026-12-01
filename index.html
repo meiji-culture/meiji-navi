@@ -40,6 +40,8 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;backgro
 .btns{display:flex;gap:7px;margin-top:11px}
 .btn{flex:1;text-align:center;font-size:14.5px;font-weight:700;padding:11px 2px;border-radius:10px;cursor:pointer;text-decoration:none;border:1.5px solid #2A1757;color:#2A1757;background:#fff;font-family:inherit}
 .btn.primary{background:#2A1757;color:#fff}
+.linkbtns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.linkbtn{display:block;text-align:center;font-size:15px;font-weight:700;padding:13px 10px;border-radius:10px;text-decoration:none;border:1.5px solid #2A1757;color:#2A1757;background:#fff}
 .report{background:#F7F6FB;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.65;margin-bottom:10px}
 .manners{background:#F1EEFA;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.65;margin-bottom:10px}.manners b{color:#2A1757}
 .join-note{font-size:13.5px;color:#5a5570;line-height:1.6;margin-top:10px}
@@ -261,12 +263,12 @@ if(!hlHtml){
 document.getElementById('detail-body').innerHTML=
 `<h3>${e.team} ― ${e.title}</h3>
 <p style="margin-top:8px">${e.d}（${e.w}）${e.time} 開始<br>${e.opp}<br>会場：${e.venue}</p>
-<h4>見どころ</h4><p>${hlHtml}</p>${e.standings?`<p style="margin-top:6px"><a class="ext" href="${e.standings}" target="_blank" rel="noopener">📊 現在の成績（${e.standingsLabel}）を見る</a></p>`:``}${e.timetable?`<p style="margin-top:6px"><a class="ext" href="${e.timetable}" target="_blank" rel="noopener">🕐 種目スケジュール（タイムテーブル）を見る</a></p>`:``}
+<h4>見どころ</h4><p>${hlHtml}</p>${(e.standings||e.timetable)?`<div class="linkbtns">${e.standings?`<a class="linkbtn" href="${e.standings}" target="_blank" rel="noopener">📊 現在の成績（${e.standingsLabel}）を見る</a>`:''}${e.timetable?`<a class="linkbtn" href="${e.timetable}" target="_blank" rel="noopener">🕐 種目スケジュール（タイムテーブル）を見る</a>`:''}</div>`:``}
 <h4>応援の作法（品位ある応援）</h4><ul>${e.manners.map(m=>'<li>'+m+'</li>').join('')}</ul>
 <h4>初めての方へ</h4><p>チケットや当日の案内は、下のリンク先でご確認ください。未定の項目は、未定のまま表示しています。</p>
 <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}">地図で見る</a>
 <a class="btn primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(''+e.team+' '+e.title)}&dates=${e.gcal}&location=${encodeURIComponent(e.venue)}">カレンダーへ追加</a></div>
-${e.url?`<p style="margin-top:6px"><a class="ext" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a></p>`:`<p class="join-note">${e.src}</p>`}${e.meisupo?`<p style="margin-top:6px"><a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">📰 明大スポーツ新聞部の${e.team.replace(/^明治大学体育会\s*/,'').replace(/^体育会\s*/,'').replace(/\s+）/g,'）').trim()}の最新記事を読む</a></p>`:``}`;
+${(e.url||e.meisupo)?`<div class="linkbtns">${e.url?`<a class="linkbtn" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a>`:''}${e.meisupo?`<a class="linkbtn" href="${e.meisupo}" target="_blank" rel="noopener">📰 明大スポーツ新聞部の${e.team.replace(/^明治大学体育会\s*/,'').replace(/^体育会\s*/,'').replace(/\s+）/g,'）').trim()}の最新記事を読む</a>`:''}</div>`:`<p class="join-note">${e.src}</p>`}`;
 show('detail');
 }
 renderEv('all');
