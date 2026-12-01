@@ -192,7 +192,7 @@ function mapFeed(r,i){
   team:r.team.replace(/^明治大学体育会/,'体育会'),title:r.title,opp:(r.endDate&&r.endDate!==r.startDate)?`〜${r.endDate.slice(5).replace('-','/')} まで`:'',
   venue:r.venue||'会場未定',area:area,io:'',seat:'',
   src:'出典：応援カレンダー（明治大学元父母の会）',
-  url:ex.url,meisupo:r.meisupo||'',standings:r.standings||'',standingsLabel:r.standingsLabel||'星取表・トーナメント表',hl:ex.hl||'',
+  url:ex.url,meisupo:r.meisupo||'',standings:r.standings||'',standingsLabel:r.standingsLabel||'星取表・トーナメント表',timetable:r.timetable||'',hl:ex.hl||'',
   manners:ex.note?[ex.note]:['相手チームの好プレーにも拍手を','会場の案内とルールに従って','周りの方への配慮を忘れずに'],
   gcal:gcal,q:(r.venue||'')+' '+(r.address||'')};
 }
@@ -261,7 +261,7 @@ if(!hlHtml){
 document.getElementById('detail-body').innerHTML=
 `<h3>${e.team} ― ${e.title}</h3>
 <p style="margin-top:8px">${e.d}（${e.w}）${e.time} 開始<br>${e.opp}<br>会場：${e.venue}</p>
-<h4>見どころ</h4><p>${hlHtml}</p>${e.standings?`<p style="margin-top:6px"><a class="ext" href="${e.standings}" target="_blank" rel="noopener">📊 現在の成績（${e.standingsLabel}）を見る</a></p>`:``}
+<h4>見どころ</h4><p>${hlHtml}</p>${e.standings?`<p style="margin-top:6px"><a class="ext" href="${e.standings}" target="_blank" rel="noopener">📊 現在の成績（${e.standingsLabel}）を見る</a></p>`:``}${e.timetable?`<p style="margin-top:6px"><a class="ext" href="${e.timetable}" target="_blank" rel="noopener">🕐 種目スケジュール（タイムテーブル）を見る</a></p>`:``}
 <h4>応援の作法（品位ある応援）</h4><ul>${e.manners.map(m=>'<li>'+m+'</li>').join('')}</ul>
 <h4>初めての方へ</h4><p>チケットや当日の案内は、下のリンク先でご確認ください。未定の項目は、未定のまま表示しています。</p>
 <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}">地図で見る</a>
