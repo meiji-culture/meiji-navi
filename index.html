@@ -159,7 +159,7 @@ function mapFeed(r,i){
  const [y,m,d]=r.startDate.split('-').map(Number);
  const dt=new Date(y,m-1,d);
  const w=WD[dt.getDay()];
- const genre=(r.team.indexOf('体育会')===0)?'sports':'bunka';
+ const genre=(r.team.indexOf('体育会')>=0)?'sports':'bunka';
  let area='other'; const ad=(r.address||'')+(r.venue||'');
  const PREF={'北海道':'tohoku','青森県':'tohoku','岩手県':'tohoku','宮城県':'tohoku','秋田県':'tohoku','山形県':'tohoku','福島県':'tohoku','東京都':'kanto','神奈川県':'kanto','千葉県':'kanto','埼玉県':'kanto','茨城県':'kanto','栃木県':'kanto','群馬県':'kanto','新潟県':'chubu','富山県':'chubu','石川県':'chubu','福井県':'chubu','山梨県':'chubu','長野県':'chubu','岐阜県':'chubu','静岡県':'chubu','愛知県':'chubu','三重県':'chubu','大阪府':'kansai','京都府':'kansai','兵庫県':'kansai','奈良県':'kansai','和歌山県':'kansai','滋賀県':'kansai','広島県':'chushikoku','岡山県':'chushikoku','山口県':'chushikoku','鳥取県':'chushikoku','島根県':'chushikoku','香川県':'chushikoku','徳島県':'chushikoku','高知県':'chushikoku','愛媛県':'chushikoku','福岡県':'kyushu','佐賀県':'kyushu','長崎県':'kyushu','熊本県':'kyushu','大分県':'kyushu','宮崎県':'kyushu','鹿児島県':'kyushu','沖縄県':'kyushu'};
  for(const p in PREF){ if(ad.indexOf(p)>=0){ area=PREF[p]; break; } }
@@ -189,10 +189,10 @@ function mapFeed(r,i){
    gcal=`${r.startDate.replace(/-/g,'')}/${nd.getFullYear()}${f(nd.getMonth()+1)}${f(nd.getDate())}`;
  }
  return {id:1000+i,genre:genre,d:`${m}/${d}`,day:String(d),w:w,time:r.startTime||'時刻未定',
-  team:r.team,title:r.title,opp:(r.endDate&&r.endDate!==r.startDate)?`〜${r.endDate.slice(5).replace('-','/')} まで`:'',
+  team:r.team.replace(/^明治大学体育会/,'体育会'),title:r.title,opp:(r.endDate&&r.endDate!==r.startDate)?`〜${r.endDate.slice(5).replace('-','/')} まで`:'',
   venue:r.venue||'会場未定',area:area,io:'',seat:'',
-  src:ex.url?'出典：主催の公式情報（見どころ画面にリンクがあります）':'出典：応援カレンダー（明治大学元父母の会）',
-  url:ex.url,meisupo:r.meisupo||'',hl:ex.hl||'',
+  src:'出典：応援カレンダー（明治大学元父母の会）',
+  url:ex.url,meisupo:r.meisupo||'',standings:r.standings||'',standingsLabel:r.standingsLabel||'星取表・トーナメント表',hl:ex.hl||'',
   manners:ex.note?[ex.note]:['相手チームの好プレーにも拍手を','会場の案内とルールに従って','周りの方への配慮を忘れずに'],
   gcal:gcal,q:(r.venue||'')+' '+(r.address||'')};
 }
@@ -256,17 +256,17 @@ if(!hlHtml){
  if(e.meisupo&&e.url) mid=`<a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">明大スポーツ新聞部記事</a>や<a class="ext" href="${e.url}" target="_blank" rel="noopener">主催者の公式情報</a>`;
  else if(e.meisupo) mid=`<a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">明大スポーツ新聞部記事</a>`;
  else if(e.url) mid=`<a class="ext" href="${e.url}" target="_blank" rel="noopener">主催者の公式情報</a>`;
- hlHtml=`見どころは、${mid}をご確認ください。`;
+ hlHtml=`${mid}をご確認ください。`;
 }
 document.getElementById('detail-body').innerHTML=
 `<h3>${e.team} ― ${e.title}</h3>
 <p style="margin-top:8px">${e.d}（${e.w}）${e.time} 開始<br>${e.opp}<br>会場：${e.venue}</p>
-<h4>見どころ</h4><p>${hlHtml}</p>
+<h4>見どころ</h4><p>${hlHtml}</p>${e.standings?`<p style="margin-top:6px"><a class="ext" href="${e.standings}" target="_blank" rel="noopener">📊 現在の成績（${e.standingsLabel}）を見る</a></p>`:``}
 <h4>応援の作法（品位ある応援）</h4><ul>${e.manners.map(m=>'<li>'+m+'</li>').join('')}</ul>
-<h4>初めての方へ</h4><p>チケットや当日の案内は、主催・大学の公式情報をご確認ください。詳細が未定のものは、未定のまま表示しています。</p>
+<h4>初めての方へ</h4><p>チケットや当日の案内は、下のリンク先でご確認ください。未定の項目は、未定のまま表示しています。</p>
 <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}">地図で見る</a>
 <a class="btn primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(''+e.team+' '+e.title)}&dates=${e.gcal}&location=${encodeURIComponent(e.venue)}">カレンダーへ追加</a></div>
-<p class="join-note">${e.src}</p>${e.url?`<p style="margin-top:6px"><a class="ext" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a></p>`:``}${e.meisupo?`<p style="margin-top:6px"><a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">📰 明大スポーツ新聞部の${e.team.replace(/^明治大学体育会\s*/,'').replace(/^体育会\s*/,'').replace(/\s+）/g,'）').trim()}の最新記事を読む</a></p><p class="join-note">学生記者が足で集めた、選手の生の声や試合の詳報が読めます。</p>`:``}`;
+${e.url?`<p style="margin-top:6px"><a class="ext" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a></p>`:`<p class="join-note">${e.src}</p>`}${e.meisupo?`<p style="margin-top:6px"><a class="ext" href="${e.meisupo}" target="_blank" rel="noopener">📰 明大スポーツ新聞部の${e.team.replace(/^明治大学体育会\s*/,'').replace(/^体育会\s*/,'').replace(/\s+）/g,'）').trim()}の最新記事を読む</a></p>`:``}`;
 show('detail');
 }
 renderEv('all');
