@@ -1,9 +1,9 @@
 // ファイル名: sw.js（めいじ応援ナビ）
-// バージョン: v26（2026-12-13）
+// バージョン: v27（2026-12-14）
 // めいじ応援ナビ service worker
 // 方針：画面（HTML）はネットワーク優先で常に最新を取りに行き、失敗時のみキャッシュを使う。
 // 画像などの静的ファイルはキャッシュ優先。予定データはアプリ側で都度取得する。
-const CACHE = 'meiji-navi-v26';
+const CACHE = 'meiji-navi-v27';
 const SHELL = ['./', './index.html', './install.html', './manifest.json', './icon-192.png', './icon-512.png', './banner.png', './logo.png'];
 
 self.addEventListener('install', (e) => {
