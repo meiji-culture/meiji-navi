@@ -1,8 +1,8 @@
 <!-- ============================================================
   ファイル名: index.html（めいじ応援ナビ）
-  バージョン: v34（2026-12-31）
-  内容: 詳細画面の「今週の応援に戻る」ボタンを目立たせた
-        （v33: 紫紺の拍手へのボタンを追加）
+  バージョン: v36（2026-12-31）
+  内容: 行事の出典表示を主催者の公式情報に修正（v35の「応援してきたよ」入口を含む）
+        （v34: 「今週の応援に戻る」ボタンを目立たせた）
 ============================================================ -->
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
@@ -83,16 +83,17 @@ a.ext{color:#2A1757;font-weight:700}
 <div class="app-head"><div class="head-row"><img class="head-logo" src="logo.png" alt="明治大学元父母の会ロゴ"><div><div class="org">明治大学元父母の会</div><div class="name">めいじ応援ナビ</div></div><img class="head-banner" src="banner.png" alt="つながる想い、広がる Meiji"></div><div class="tag">明治はひとつ ― 学生の応援・鑑賞は、ここひとつで</div></div>
 
 <section class="screen active" id="scr-home">
-<div class="sec-title">Mファンの入口 <small>リンク集</small><small style="float:right;color:#999;font-weight:normal">v34</small></div>
+<div class="sec-title">Mファンの入口 <small>リンク集</small><small style="float:right;color:#999;font-weight:normal">v36</small></div>
 <a class="linkcard" href="https://sites.google.com/view/motofubonokai" target="_blank" rel="noopener"><span class="ic">🏠</span><span><span class="t">ファンサイト（ホームページ）</span><br><span class="d">元父母の会 応援お役立ちファンサイト</span></span><span class="arr">›</span></a>
 <a class="linkcard" href="https://www.instagram.com/meiji_motofubo/" target="_blank" rel="noopener"><span class="ic">📖</span><span><span class="t">紫紺の言の葉</span><br><span class="d">毎日の言葉を公式Instagramで配信中</span></span><span class="arr">›</span></a>
 <a class="linkcard" href="https://sites.google.com/view/motofubonokai/2-2" target="_blank" rel="noopener"><span class="ic">💬</span><span><span class="t">AIコンシェルジュ「文化の潮3.0」</span><br><span class="d">AI相談室と今後の予定はこちら</span></span><span class="arr">›</span></a>
-<a class="linkcard" id="rugby-app-card" href="https://muse.ai/s/ming-zhi-ragubiying-yuan-apuri-vh6xdc9oaxrxkx0/LwiXf6h6sEUoWiYXMqwTHtI2gQufCbO6h4ASG4E79aM" target="_blank" rel="noopener"><span class="ic">🏉</span><span><span class="t">明治ラグビー応援アプリ</span><br><span class="d">明早戦から大学選手権まで（1月末までの期間限定）</span></span><span class="arr">›</span></a>
+<a class="linkcard" id="rugby-app-card" href="https://meiji-culture.github.io/meiji-rugby-app/" target="_blank" rel="noopener"><span class="ic">🏉</span><span><span class="t">明治ラグビー応援アプリ</span><br><span class="d">明早戦から大学選手権まで（1月末までの期間限定）</span></span><span class="arr">›</span></a>
 <script>(function(){var el=document.getElementById('rugby-app-card');if(!el)return;var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tokyo'});if(today>'2027-01-31'){el.style.display='none';}})();</script>
 <a class="linkcard" id="soccer-app-card" href="https://meiji-culture.github.io/meiji-soccer-app/" target="_blank" rel="noopener"><span class="ic">⚽</span><span><span class="t">サッカー部 決勝 応援ガイド</span><br><span class="d">12月19日（土）12:00 対 関西学院大学・駒沢（期間限定）</span></span><span class="arr">›</span></a>
 <script>(function(){var el=document.getElementById('soccer-app-card');if(!el)return;var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tokyo'});if(today>'2026-12-19'){el.style.display='none';}})();</script>
 <a class="linkcard" href="https://meiji-culture.github.io/meiji-club-links/" target="_blank" rel="noopener"><span class="ic">🔗</span><span><span class="t">各部の公式リンク集</span><br><span class="d">体育会・文化系の部の公式サイトとSNS</span></span><span class="arr">›</span></a>
 <a class="linkcard" href="https://meiji-culture.github.io/shikon-no-hakushu/" target="_blank" rel="noopener"><span class="ic">👏</span><span><span class="t">紫紺の拍手</span><br><span class="d">舞台は華やかに、拍手は静かに。学生応援アプリ</span></span><span class="arr">›</span></a>
+<a class="linkcard" href="https://meiji-culture.github.io/ouen-shite-kita-yo/?from=navi" target="_blank" rel="noopener"><span class="ic">📝</span><span><span class="t">応援記録アプリ「応援してきたよ」</span><br><span class="d">行った応援を、自分の記録に残しましょう</span></span><span class="arr">›</span></a>
 <div class="sec-title">今週の応援 <small id="ev-range">読み込み中…</small></div>
 <div class="chips">
 <button class="chip on" onclick="filterEv('all',this)">すべて</button>
@@ -208,7 +209,7 @@ function mapFeed(r,i){
  return {id:1000+i,genre:genre,d:`${m}/${d}`,day:String(d),w:w,time:r.startTime||'時刻未定',
   team:r.team.replace(/^明治大学体育会/,'体育会'),title:r.title,opp:(r.endDate&&r.endDate!==r.startDate)?`〜${r.endDate.slice(5).replace('-','/')} まで`:'',
   venue:r.venue||'会場未定',area:area,io:'',seat:'',
-  src:'出典：応援カレンダー（明治大学元父母の会）',
+  src:ex.url?'出典：主催者の公式情報':'出典：応援カレンダー（明治大学元父母の会）',
   url:ex.url,meisupo:r.meisupo||'',standings:r.standings||'',standingsLabel:r.standingsLabel||'星取表・トーナメント表',timetable:r.timetable||'',hl:ex.hl||'',
   manners:ex.note?[ex.note]:['相手チームの好プレーにも拍手を','会場の案内とルールに従って','周りの方への配慮を忘れずに'],
   gcal:gcal,q:(r.venue||'')+' '+(r.address||'')};
@@ -283,7 +284,8 @@ document.getElementById('detail-body').innerHTML=
 <h4>初めての方へ</h4><p>チケットや当日の案内は、下のリンク先でご確認ください。未定の項目は、未定のまま表示しています。</p>
 <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}">地図で見る</a>
 <a class="btn primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(''+e.team+' '+e.title)}&dates=${e.gcal}&location=${encodeURIComponent(e.venue)}">カレンダーへ追加</a></div>
-${(e.url||e.meisupo)?`<div class="linkbtns">${e.url?`<a class="linkbtn" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a>`:''}${e.meisupo?`<a class="linkbtn" href="${e.meisupo}" target="_blank" rel="noopener">📰 明大スポーツ新聞部の${e.team.replace(/^明治大学体育会\s*/,'').replace(/^体育会\s*/,'').replace(/\s+）/g,'）').trim()}の最新記事を読む</a>`:''}</div>`:`<p class="join-note">${e.src}</p>`}`;
+${(e.url||e.meisupo)?`<div class="linkbtns">${e.url?`<a class="linkbtn" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a>`:''}${e.meisupo?`<a class="linkbtn" href="${e.meisupo}" target="_blank" rel="noopener">📰 明大スポーツ新聞部の${e.team.replace(/^明治大学体育会\s*/,'').replace(/^体育会\s*/,'').replace(/\s+）/g,'）').trim()}の最新記事を読む</a>`:''}</div>`:`<p class="join-note">${e.src}</p>`}
+<div class="linkbtns"><a class="linkbtn" href="https://meiji-culture.github.io/ouen-shite-kita-yo/?from=navi" target="_blank" rel="noopener">📝 応援記録アプリ「応援してきたよ」を開く</a></div>`;
 show('detail');
 }
 renderEv('all');
