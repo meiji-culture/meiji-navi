@@ -1,8 +1,8 @@
 <!-- ============================================================
   ファイル名: index.html（めいじ応援ナビ）
-  バージョン: v37（2026-12-31）
-  内容: 出典「主催者の公式情報」を実際のリンクにした（v35・v36の変更を含む）
-        （v34: 「今週の応援に戻る」ボタンを目立たせた）
+  バージョン: v38（2026-12-31）
+  内容: 「応援してきたよ」の入口に試行中であることを明記
+        （v37: 出典「主催者の公式情報」を実際のリンクにした）
 ============================================================ -->
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
@@ -84,7 +84,7 @@ a.ext{color:#2A1757;font-weight:700}
 <div class="app-head"><div class="head-row"><img class="head-logo" src="logo.png" alt="明治大学元父母の会ロゴ"><div><div class="org">明治大学元父母の会</div><div class="name">めいじ応援ナビ</div></div><img class="head-banner" src="banner.png" alt="つながる想い、広がる Meiji"></div><div class="tag">明治はひとつ ― 学生の応援・鑑賞は、ここひとつで</div></div>
 
 <section class="screen active" id="scr-home">
-<div class="sec-title">Mファンの入口 <small>リンク集</small><small style="float:right;color:#999;font-weight:normal">v37</small></div>
+<div class="sec-title">Mファンの入口 <small>リンク集</small><small style="float:right;color:#999;font-weight:normal">v38</small></div>
 <a class="linkcard" href="https://sites.google.com/view/motofubonokai" target="_blank" rel="noopener"><span class="ic">🏠</span><span><span class="t">ファンサイト（ホームページ）</span><br><span class="d">元父母の会 応援お役立ちファンサイト</span></span><span class="arr">›</span></a>
 <a class="linkcard" href="https://www.instagram.com/meiji_motofubo/" target="_blank" rel="noopener"><span class="ic">📖</span><span><span class="t">紫紺の言の葉</span><br><span class="d">毎日の言葉を公式Instagramで配信中</span></span><span class="arr">›</span></a>
 <a class="linkcard" href="https://sites.google.com/view/motofubonokai/2-2" target="_blank" rel="noopener"><span class="ic">💬</span><span><span class="t">AIコンシェルジュ「文化の潮3.0」</span><br><span class="d">AI相談室と今後の予定はこちら</span></span><span class="arr">›</span></a>
@@ -94,7 +94,7 @@ a.ext{color:#2A1757;font-weight:700}
 <script>(function(){var el=document.getElementById('soccer-app-card');if(!el)return;var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tokyo'});if(today>'2026-12-19'){el.style.display='none';}})();</script>
 <a class="linkcard" href="https://meiji-culture.github.io/meiji-club-links/" target="_blank" rel="noopener"><span class="ic">🔗</span><span><span class="t">各部の公式リンク集</span><br><span class="d">体育会・文化系の部の公式サイトとSNS</span></span><span class="arr">›</span></a>
 <a class="linkcard" href="https://meiji-culture.github.io/shikon-no-hakushu/" target="_blank" rel="noopener"><span class="ic">👏</span><span><span class="t">紫紺の拍手</span><br><span class="d">舞台は華やかに、拍手は静かに。学生応援アプリ</span></span><span class="arr">›</span></a>
-<a class="linkcard" href="https://meiji-culture.github.io/ouen-shite-kita-yo/?from=navi" target="_blank" rel="noopener"><span class="ic">📝</span><span><span class="t">応援記録アプリ「応援してきたよ」</span><br><span class="d">行った応援を、自分の記録に残しましょう</span></span><span class="arr">›</span></a>
+<a class="linkcard" href="https://meiji-culture.github.io/ouen-shite-kita-yo/?from=navi" target="_blank" rel="noopener"><span class="ic">📝</span><span><span class="t">応援記録アプリ「応援してきたよ」</span><br><span class="d">試行中です。行った応援を、自分の記録に残しましょう</span></span><span class="arr">›</span></a>
 <div class="sec-title">今週の応援 <small id="ev-range">読み込み中…</small></div>
 <div class="chips">
 <button class="chip on" onclick="filterEv('all',this)">すべて</button>
@@ -286,7 +286,7 @@ document.getElementById('detail-body').innerHTML=
 <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.q)}">地図で見る</a>
 <a class="btn primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(''+e.team+' '+e.title)}&dates=${e.gcal}&location=${encodeURIComponent(e.venue)}">カレンダーへ追加</a></div>
 ${(e.url||e.meisupo)?`<div class="linkbtns">${e.url?`<a class="linkbtn" href="${e.url}" target="_blank" rel="noopener">主催の公式情報を見る</a>`:''}${e.meisupo?`<a class="linkbtn" href="${e.meisupo}" target="_blank" rel="noopener">📰 明大スポーツ新聞部の${e.team.replace(/^明治大学体育会\s*/,'').replace(/^体育会\s*/,'').replace(/\s+）/g,'）').trim()}の最新記事を読む</a>`:''}</div>`:`<p class="join-note">${e.src}</p>`}
-<div class="linkbtns"><a class="linkbtn" href="https://meiji-culture.github.io/ouen-shite-kita-yo/?from=navi" target="_blank" rel="noopener">📝 応援記録アプリ「応援してきたよ」を開く</a></div>`;
+<div class="linkbtns"><a class="linkbtn" href="https://meiji-culture.github.io/ouen-shite-kita-yo/?from=navi" target="_blank" rel="noopener">📝 応援記録アプリ「応援してきたよ」（試行中）を開く</a></div>`;
 show('detail');
 }
 renderEv('all');
